@@ -3,23 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadastro - Kaiser TCG</title>
-    <link rel="stylesheet" href="../style.css">
+    <title>Login - Kaiser TCG</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<h2 class="titulo-login">Entrar em uma conta</h2>
+
+<header>
+        <nav>
+            <ul>
+                <img alt="Logo" class="logo" src="../imgs/kaisertcglogo.png">
+                <li><a href="index.html">Início</a></li>
+                <li><a href="decks.html">Decks</a></li>
+                <li><a href="loja.html">Loja</a></li>
+
+                <li><a href="login.html" class="btn-contas">Login</a></li>
+                <li><a href="cadastro.html">Cadastro</a></li>
+            </ul>
+
+            <nav class="btn-conta"> 
+            </nav>
+        </nav>
+</header>
 
 <div class="login-container">
-    <div class="input-group">
-    <label for="nome">Nome de usuário ou e-mail:</label>
-    <input type="text" id="nome" name="nome" placeholder="Digite o nome de usuário ou e-mail" required>
- </div>
+<img src="../imgs/kaisertcglogo.png" class="login-img" alt="logo">
+<h2 class="titulo-login">Entrar em uma conta</h2>
 
-<div class="input-group">
-    <label for="senha">Senha:</label>
-    <input type="password" id="senha" name="senha" placeholder="Informe a senha" required>
-</div>
+
+    <div class="input-group">
+        <label for="nome">Nome de usuário ou e-mail:</label>
+        <br>
+        <input type="text" id="nome" name="nome" placeholder="Digite o nome de usuário ou e-mail" required>
+    </div>
+
+    <div class="input-group">
+        <label for="senha">Senha:</label>
+        <br>
+        <input type="password" id="senha" name="senha" placeholder="Informe a senha" required>
+    </div>
+
 <button type="submit" class="btn-entrar">Cadastrar</button>
+
 </div>
 </body>
 </html>

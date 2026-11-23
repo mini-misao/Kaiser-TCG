@@ -180,3 +180,52 @@ footer {
 }
 
 /*FIM PÁGINA DA LOJA*/
+
+
+
+/*PAGINA DE LOGIN*/
+
+.login-container{
+    background-color:var(--bg-card);
+    width:60%;
+    display:grid;
+    margin: auto;
+    margin-top:50px; margin-bottom: 50px;
+    text-align: center;
+
+}
+
+.input-group input{
+    width:90%;
+    margin: 10px 30px 10px;
+    padding: 10px;
+    border-radius: 5px;
+    background-color: var(--bg-dark);
+    border: none;
+}
+
+.login-img{
+    width: 90px;
+    margin: auto;
+}
+
+
+.login-container button{
+    background-color: var(--bg-dark);
+    padding: 10px;
+    width: 60%;
+    margin: 10px auto 10px;
+    color: white;
+    border-radius: 5px;
+    border:none;
+}
+
+.login-container button:hover{
+    background-color: white;
+    color: black;
+    transition: 0.2s;
+    cursor: pointer;
+}
+
+
+/*FIM DA PÁGINA DE LOGIN*/
