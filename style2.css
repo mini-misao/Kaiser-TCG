@@ -1,0 +1,116 @@
+:root {
+    --bg-dark: #121417;        
+    --bg-card: #1c1f26;        
+    --accent: #000000;         
+    --accent-hover: rgb(103, 103, 103);
+    --text-light: #f3f4f6;
+    --text-muted: #9ca3af;
+    --border-color: #2e3440;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body{
+    margin: 0;
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+header {
+    background-color: #1c1f26;
+    height: 100px;
+    padding: 15px 45px;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+header h1 {
+    font-size: 25px;
+    letter-spacing: 2px;
+    color: white;
+}
+
+header img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+
+/* isso aq da cor ao "inicio" */
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.2s;
+}
+
+nav a:hover {
+    color: #999999;
+}
+
+/* isso aq deixa o "Nosso Catalogo" centralizado */
+main section:first-child {
+    text-align: center;
+    padding: 25px 10px 45px;
+}
+
+/* Isso aq é a caixa das cartinha */
+article {
+    display: inline-block;
+    vertical-align: top;
+    width: 200px;
+    background-color: #1c1f26;
+    padding: 15px;
+    margin: 10px;
+    border-radius: 7px;
+    transition: 0.2s;
+}
+
+/* sapoha aq é pra mexer no texto dos bgl */
+article p {
+    font-size: 13px;
+    color: #aaaaaa;
+    margin-bottom: 8px;
+}
+
+/* sapoha aq é a config dos botão*/
+button {
+    background-color: #1c1f26;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 12px 18px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background-color: #30343d;
+}
+
+/*sapoha aq é a divisória do bgl*/
+hr {
+    border: none;
+    border-top: 1px solid #292c32;
+    margin: 35px 0;
+}
+
+
+footer {
+    background-color: #111315;
+    text-align: center;
+    padding: 25px;
+    color: white;
+    font-size: 13px;
+}

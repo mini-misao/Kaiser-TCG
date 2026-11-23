@@ -1,0 +1,19 @@
+site de itens de dormir
+
+loja de apps
+
+site de tcg(APROVADO)
+
+CONTEUDO:
+-escolher carta/pesquisar carta em mercado
+-visualizar decks populares que usam a carta
+-sinergias com uma carta
+-montagem de deck próprio
+-verificar se o deck é valido
+-
+-informações da carta/deck
+-
+
+
+
+
