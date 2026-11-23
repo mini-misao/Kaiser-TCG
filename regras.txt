@@ -1,0 +1,18 @@
+REGRAS DE POKÉMON
+° Cada deck deve possuir entre 8 e 15 cartas de energia (nn precisa ser obrigatóriamente assim, mas todos os decks são trabalhados dessa forma e a gnt vai trabalhar com essa forma)
+° Cada deck possuir obrigatóriamente 1 pokémon basico e opcionalmente cartas de estágio 1 e 2 (no caso as linhas evolutivas, e nem todas os pokémon tem cartas de estágio 2, isto é, nem todos os pokémon tem 3 estágios, como por exemplo o Zorua, que tem apenas uma carta de estágio 1 - Zoroark);
+° Cada deck deve conter exatamente 60 cartas - nenhuma a mais, nenhuma a menos;
+° Cada deck deve possuir no máximo 4 cópias dela mesma (não se aplica as cartas de energia básicas)
+(OBS: cartas básicas podem ter uma quantidade inderteminada, visto que você precisa de apenas 1 pokemon em campo e o resto pode ser energia, mas as energias especiais são como as cartas de apoiador, pois dão efeitos extras, ou seja, elas sim se enquadram na regra de 4 cópias por deck).
+
+REGRAS DE MY LITTLE PONY 
+° Apenas 1 carta de personagem;
+° O baralho principal deve conter exatamente 50 cartas, nenhuma a mais, nenhuma a menos;
+° O baralho de cenas deve conter exatamente 15 cartas, nenhuma a mais, nenhuma a menos; 
+° O baralho de histórias deve conter exatamente 4 cartas, nenhuma a mais, nenhuma a menos; 
+° Você só pode ter 4 cartas com o mesmo ID (isto é, a letra e o número presente no canto da carta);
+° As cartas brilhantes também se encaixam na regra do mesmo ID (Pois ela possui o mesmo ID que a carta original, com exceção do simbolo de brilho, mas ainda sim essa mrd conta); 
+° Cartas Cotidianas (Everday Scenes) que possuem a marca 'everyday' não tem limite de cópias permitidas, mas lembrando que o deck de cenas só permite 15 cartas cotidianas no total (resumindo: as cartas cotidianas que possuem a marca/simbolo 'everday' não se aplicam a regra de 4 cartas com mesmo ID, mas se aplicam a regra de que o baralho de cenas deve possuir exatamente 15 cartas); 
+° Todas as 4 cartas do baralho de histórias devem ter o mesmo nome principal, mas ao mesmo tempo, precisam ter um subtítulo diferente;
+° As 4 cartas devem ter exatamente o número de progressão, isto é, todos os decks devem possuir UMA carta de estágio I, estágio II, estágio III e estágio IV;
+° Você pode montar do jeito que quiser, desde que siga as orientações acima... porém não é indicado misturar as cores, mas a gameplay é tua e tu faz o que quiser. 
