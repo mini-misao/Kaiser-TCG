@@ -4,6 +4,7 @@ REGRAS DE POKÉMON
 ° Cada deck deve conter exatamente 60 cartas - nenhuma a mais, nenhuma a menos;
 ° Cada deck deve possuir no máximo 4 cópias dela mesma (não se aplica as cartas de energia básicas)
 (OBS: cartas básicas podem ter uma quantidade inderteminada, visto que você precisa de apenas 1 pokemon em campo e o resto pode ser energia, mas as energias especiais são como as cartas de apoiador, pois dão efeitos extras, ou seja, elas sim se enquadram na regra de 4 cópias por deck).
+° Cada deck deve ter o ícone de pokébola representando sua dificuldade, sendo 1 pokébola para fácil, 2 para médio e 3 para díficil (sim, isso afeta a gameplay, porque existem decks para iniciantes e decks para veteranos e cada um deles possui mecânicas completamente diferentes)
 
 REGRAS DE MY LITTLE PONY 
 ° Apenas 1 carta de personagem;
