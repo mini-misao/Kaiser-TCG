@@ -43,6 +43,7 @@ header a:hover{
     background-color: white;
     transition: 0.2s;
     color: black;
+    cursor:pointer;
 
 }
 
@@ -55,8 +56,16 @@ header img{
     position: absolute;
     right: 40px;
     top: 30px;
-
 }
+
+#btn-contas:hover{
+    background-color: var(--bg-card);
+    cursor: pointer;
+    color: white;
+    transition: 0.2s;
+}
+
+
 /*FIM DO CABEÇALHO*/
 
 /*CONTEUDO PAGINA INICIAL*/
@@ -69,15 +78,16 @@ header img{
 
 .opt-container a {
     background-color: white;
-    padding: 10px;
+    padding: 25px 150px;
     color: black;
     text-decoration: none;
     border-radius: 5px;
+    font-size: 20px;
+    
 }
 
 .opt-container a:hover {
-    background-color: black;
-    color: white;
+    background-color: rgb(0, 255, 64);
     transition: 0.2s;
 }
 
@@ -243,3 +253,33 @@ footer {
 
 
 /*FIM DA PÁGINA DE LOGIN*/
+
+/*PÁGINA DE USUARIO*/
+
+.perfil-container{
+    background-color: var(--bg-card);
+    width: 80%;
+    height: 600px;
+    margin: auto;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.btn-sair{
+    padding: 25px;
+    border-radius: 5px;
+    border: none;
+    background-color: white;
+    color: black;
+    position: relative;
+    top: 10px;
+}
+
+.btn-sair:hover{
+    background-color: red;
+    color: white;
+    transition: 0.2s;
+    cursor: pointer;
+}
+
+/*FIM DA PÁGINA DE USUARIO*/

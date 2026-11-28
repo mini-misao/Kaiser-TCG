@@ -44,7 +44,7 @@ if(form_login){
         }));
 
         alert("LOGIN REALIZADO");
-        window.location.href = "pagina de usuario.html";
+        window.location.href = "perfil.html";
     }
     });
 }
