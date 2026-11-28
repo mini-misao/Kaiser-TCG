@@ -8,45 +8,45 @@
 </head>
 <body>
 
-<header>
-        <nav>
+    <header>
             <ul>
                 <img alt="Logo" class="logo" src="../imgs/kaisertcglogo.png">
                 <li><a href="index.html">Início</a></li>
                 <li><a href="decks.html">Decks</a></li>
                 <li><a href="loja.html">Loja</a></li>
-
-                <li><a href="login.html" class="btn-contas">Login</a></li>
-                <li><a href="cadastro.html">Cadastro</a></li>
             </ul>
-
-            <nav class="btn-conta"> 
-            </nav>
-        </nav>
-</header>
+            <div id="btn-contas">
+                <a href="login.html">Login</a>
+                <a href="cadastro.html">Cadastro</a>
+            </div>
+    </header>
 
 <div class="login-container">
 <img src="../imgs/kaisertcglogo.png" class="login-img" alt="logo">
 <h2 class="titulo-login">Entrar em uma conta</h2>
 
-
+<form id="form-login">
     <div class="input-group">
-        <label for="nome">Nome de usuário ou e-mail:</label>
+        <label for="nome">E-mail:</label>
         <br>
-        <input type="text" id="nome" name="nome" placeholder="Digite o nome de usuário ou e-mail" required>
+        <input type="text" id="email-login" name="nome" placeholder="Digite o e-mail" required>
     </div>
 
     <div class="input-group">
         <label for="senha">Senha:</label>
         <br>
-        <input type="password" id="senha" name="senha" placeholder="Informe a senha" required>
+        <input type="password" id="senha-login" name="senha" placeholder="Informe a senha" required>
     </div>
 
 <button type="submit" class="btn-entrar">Cadastrar</button>
-
+</form>
 </div>
-</body>
-</html>
-<footer class="rodape-site">
+
+<footer class="ifooter">
 <p>&copy; 2026 Kaiser TCG - Todos os direitos reservados</p>
 </footer>
+
+<script src="login.js"></script>
+</body>
+</html>
+

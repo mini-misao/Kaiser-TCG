@@ -50,8 +50,12 @@ header img{
     width: 70px;
 }
 
-.btn-contas{
-    margin-left: 620px;
+#btn-contas{
+    display: flex;
+    position: absolute;
+    right: 40px;
+    top: 30px;
+
 }
 /*FIM DO CABEÇALHO*/
 
@@ -69,6 +73,12 @@ header img{
     color: black;
     text-decoration: none;
     border-radius: 5px;
+}
+
+.opt-container a:hover {
+    background-color: black;
+    color: white;
+    transition: 0.2s;
 }
 
 
@@ -205,6 +215,7 @@ footer {
     border-radius: 5px;
     background-color: var(--bg-dark);
     border: none;
+    color: white;
 }
 
 .login-img{
