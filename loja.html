@@ -28,73 +28,30 @@
  
     </header>
 
-    <main class="loja">
+
+    <main class="loja" id="loja-geral">
         <section class="catalogo">
     <h2 class="catalogo-titulo">Nosso Catálogo</h2>
     <p class="catalogo-descricao">Encontre suas cartas favoritas!</p>
 </section>
-
-<section id="pokemon" class="pokemon">
-    <h2 class="pokemon-titulo">Pokémon TCG</h2>
-
-    <article class="pokemon-carta">
-        <h3 class="pokemon-nome">Charizard</h3>
-        <p class="pokemon-raridade">Raridade: Ultra Rara</p>
-        <p class="pokemon-preco">Preço: R$ 00,00</p>
-        <button class="pokemon-botao btn-comprar" data-id="charizard">
-    Comprar
-</button>
-    </article>
-
-    <article class="pokemon-carta">
-        <h3 class="pokemon-nome">Pikachu</h3>
-        <p class="pokemon-raridade">Raridade: Rara</p>
-        <p class="pokemon-preco">Preço: R$ 00,00</p>
-        <button class="pokemon-botao btn-comprar" data-id="pikachu">
-    Comprar
-</button>
-    </article>
-
-</section>
-
-<hr class="divisor">
-<section id="onepiece" class="onepiece">
-    <h2 class="onepiece-titulo">One Piece Card Game</h2>
-
-    <article class="onepiece-carta">
-        <h3 class="onepiece-nome">Monkey D. Luffy</h3>
-        <p class="onepiece-raridade">Raridade: Super Rare</p>
-        <p class="onepiece-preco">Preço: R$ 00,00</p>
-        <button class="onepiece-botao btn-comprar" data-id="luffy">
-    Comprar
-</button>
-    </article>
-
-    <article class="onepiece-carta">
-        <h3 class="onepiece-nome">Roronoa Zoro</h3>
-        <p class="onepiece-raridade">Raridade: Rare</p>
-        <p class="onepiece-preco">Preço: R$ 00,00</p>
-        <button class="onepiece-botao btn-comprar" data-id="zoro">
-    Comprar
-</button>
-    </article>
+<h2 class="titulo">Pokémon TCG</h2>
+<section id="Pokemon TCG" class="pokemon">
 
 </section>
 </main>
 <hr class="divisor">
 
-<section id="decks" class="decks">
-    <h2 class="decks-titulo">Decks já prontos!</h2>
+
+
+
+
+<h2 class="titulo">Decks já prontos!</h2>
+<section id="decks" class="TCG-carta">
+    
         <article class="pokemon-deck">
         <h3 class="pokemon-nome">Deck Dragapult Ex</h3>
         <p class="pokemon-raridade">Dificuldade:</p>
-<svg width="32" height="32" viewBox="0 0 100 100"> 
-  <path d="M 5,50 A 45,45 0 0,1 95,50 Z" fill="#EE1515" stroke="#222" stroke-width="6"/>
-  <path d="M 5,50 A 45,45 0 0,0 95,50 Z" fill="#FFFFFF" stroke="#222" stroke-width="6"/>
-  <line x1="5" y1="50" x2="95" y2="50" stroke="#222" stroke-width="6"/>
-  <circle cx="50" cy="50" r="14" fill="#FFFFFF" stroke="#222" stroke-width="6"/>
-  <circle cx="50" cy="50" r="6" fill="#FFFFFF" stroke="#222" stroke-width="2"/>
-</svg>
+
 <svg width="32" height="32" viewBox="0 0 100 100">
   <path d="M 5,50 A 45,45 0 0,1 95,50 Z" fill="#EE1515" stroke="#222" stroke-width="6"/>
   <path d="M 5,50 A 45,45 0 0,0 95,50 Z" fill="#FFFFFF" stroke="#222" stroke-width="6"/>
@@ -124,6 +81,8 @@
    
 <div id="carrinhoOverlay" class="carrinho-overlay"></div>
 
+
+
 <!-- PAINEL DO CARRINHO -->
 <aside id="carrinhoPainel" class="carrinho-painel">
 
@@ -145,13 +104,28 @@
         <button id="finalizarCompra" class="carrinho-finalizar">
             Finalizar compra
         </button>
-
     </div>
-
 </aside>
+
 
 <script src="sessao.js"></script>
 <script src="carrinho.js"></script>
+<script src="adicionar produtos.js"></script>
 
 </body>
 </html>
+
+<!--
+Pokebola icone:
+
+
+<svg width="32" height="32" viewBox="0 0 100 100"> 
+  <path d="M 5,50 A 45,45 0 0,1 95,50 Z" fill="#EE1515" stroke="#222" stroke-width="6"/>
+  <path d="M 5,50 A 45,45 0 0,0 95,50 Z" fill="#FFFFFF" stroke="#222" stroke-width="6"/>
+  <line x1="5" y1="50" x2="95" y2="50" stroke="#222" stroke-width="6"/>
+  <circle cx="50" cy="50" r="14" fill="#FFFFFF" stroke="#222" stroke-width="6"/>
+  <circle cx="50" cy="50" r="6" fill="#FFFFFF" stroke="#222" stroke-width="2"/>
+</svg>
+
+
+-->

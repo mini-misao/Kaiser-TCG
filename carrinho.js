@@ -4,43 +4,7 @@
 ======================================== */
 
 // Produtos disponíveis na loja
-const produtosLoja = [
-    {
-        id: "charizard",
-        nome: "Charizard",
-        categoria: "Pokémon TCG",
-        raridade: "Ultra Rara",
-        preco: 0
-    },
-    {
-        id: "pikachu",
-        nome: "Pikachu",
-        categoria: "Pokémon TCG",
-        raridade: "Rara",
-        preco: 0
-    },
-    {
-        id: "luffy",
-        nome: "Monkey D. Luffy",
-        categoria: "One Piece Card Game",
-        raridade: "Super Rare",
-        preco: 0
-    },
-    {
-        id: "zoro",
-        nome: "Roronoa Zoro",
-        categoria: "One Piece Card Game",
-        raridade: "Rare",
-        preco: 0
-    },
-    {
-        id: "dragapult",
-        nome: "Deck Dragapult Ex",
-        categoria: "Deck pronto",
-        raridade: "Deck",
-        preco: 0
-    }
-];
+let produtosLoa = JSON.parse(localStorage.getItem("produtos")) || [];
 
 // Recupera o carrinho salvo
 let carrinho = JSON.parse(localStorage.getItem("kaiser_carrinho")) || [];
