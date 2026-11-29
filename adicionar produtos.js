@@ -124,6 +124,7 @@ if(loja){
 
             artigo.innerHTML = `
                 <h3>${produto.nome}</h3>
+                <p>${produto.jogo}</p>
                 <p>Dificuldade: ${produto.dificuldade}</p>
                 <div class="pokebolas">
                     ${pokebolas}

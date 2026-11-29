@@ -1,42 +1,111 @@
+/*
+esse código foi feito originalmente pelo Nicolas, como o sistema de adicionar cartas e decks foi colocado depois, o carrinho parou de funcionar
+então eu so pedi pro chat gpt deixar o codigo do carrinho compativel com o "adicionar produtos.js" para que ele voltasse a funcionar
+*/
 
 /* ========================================
    KAISERTCG - SISTEMA DE CARRINHO
 ======================================== */
 
-// Produtos disponíveis na loja
-let produtosLoa = JSON.parse(localStorage.getItem("produtos")) || [];
+// Produtos cadastrados na loja
+let produtoscarrinho = JSON.parse(localStorage.getItem("produtos")) || [];
 
-// Recupera o carrinho salvo
-let carrinho = JSON.parse(localStorage.getItem("kaiser_carrinho")) || [];
+// Recupera a sessão
+const dadosSessaoCarrinho = JSON.parse(sessionStorage.getItem("login")) || {
+    logged: 0,
+    email: ""
+};
+
+// Verifica se existe um usuário comum conectado
+const usuarioLogado = dadosSessaoCarrinho.logged === 1;
+
+// Define a chave exclusiva do carrinho
+const chaveCarrinho = usuarioLogado
+    ? "kaiser_carrinho_" + sessao.email.trim().toLowerCase()
+    : null;
+
+// Recupera o carrinho do usuário conectado
+let carrinho = chaveCarrinho
+    ? JSON.parse(localStorage.getItem(chaveCarrinho)) || []
+    : [];
 
 // ========================================
 // SALVAR CARRINHO
 // ========================================
 
 function salvarCarrinho() {
+
+    if (!chaveCarrinho) return;
+
     localStorage.setItem(
-        "kaiser_carrinho",
+        chaveCarrinho,
         JSON.stringify(carrinho)
     );
+}
+
+// ========================================
+// ATUALIZAR PRODUTOS
+// ========================================
+
+function atualizarProdutos() {
+    produtoscarrinho = JSON.parse(localStorage.getItem("produtos")) || [];
 }
 
 // ========================================
 // ADICIONAR PRODUTO
 // ========================================
 
-function adicionarCarrinho(id) {
+function adicionarCarrinho(nome) {
 
-    const produto = produtosLoja.find(p => p.id === id);
+    atualizarProdutos();
 
-    if (!produto) return;
+    const produto = produtoscarrinho.find(
+        p => p.nome === nome
+    );
+    if (!usuarioLogado) {
+    alert("Entre em uma conta para adicionar produtos ao carrinho.");
+    window.location.href = "login.html";
+    return;
+    }
 
-    const existente = carrinho.find(item => item.id === id);
+    if (!produto) {
+        alert("Produto não encontrado!");
+        return;
+    }
+
+    // Verifica o estoque cadastrado
+    const estoque = Number(produto.quantidade) || 0;
+
+    if (estoque <= 0) {
+        alert("Produto sem estoque disponível!");
+        return;
+    }
+
+    const existente = carrinho.find(
+        item => item.nome === nome
+    );
 
     if (existente) {
+
+        if (existente.quantidade >= estoque) {
+            alert("Quantidade máxima disponível atingida!");
+            return;
+        }
+
         existente.quantidade++;
+
+        // Atualiza o estoque armazenado no carrinho
+        existente.estoque = estoque;
+
     } else {
+
         carrinho.push({
             ...produto,
+
+            // Guarda o estoque separadamente
+            estoque: estoque,
+
+            // Quantidade adicionada ao carrinho
             quantidade: 1
         });
     }
@@ -50,9 +119,11 @@ function adicionarCarrinho(id) {
 // REMOVER PRODUTO
 // ========================================
 
-function removerProduto(id) {
+function removerProduto(nome) {
 
-    carrinho = carrinho.filter(item => item.id !== id);
+    carrinho = carrinho.filter(
+        item => item.nome !== nome
+    );
 
     salvarCarrinho();
     renderizarCarrinho();
@@ -62,18 +133,27 @@ function removerProduto(id) {
 // ALTERAR QUANTIDADE
 // ========================================
 
-function alterarQuantidade(id, valor) {
+function alterarQuantidade(nome, valor) {
 
-    const produto = carrinho.find(item => item.id === id);
+    const produto = carrinho.find(
+        item => item.nome === nome
+    );
 
     if (!produto) return;
 
-    produto.quantidade += valor;
+    const novaQuantidade = produto.quantidade + valor;
 
-    if (produto.quantidade <= 0) {
-        removerProduto(id);
+    if (novaQuantidade <= 0) {
+        removerProduto(nome);
         return;
     }
+
+    if (novaQuantidade > produto.estoque) {
+        alert("Estoque máximo atingido!");
+        return;
+    }
+
+    produto.quantidade = novaQuantidade;
 
     salvarCarrinho();
     renderizarCarrinho();
@@ -85,10 +165,31 @@ function alterarQuantidade(id, valor) {
 
 function formatarPreco(valor) {
 
-    return valor.toLocaleString("pt-BR", {
+    return Number(valor || 0).toLocaleString("pt-BR", {
         style: "currency",
         currency: "BRL"
     });
+}
+
+// ========================================
+// DESCRIÇÃO DO PRODUTO
+// ========================================
+
+function obterCategoria(produto) {
+
+    if (produto.tipo === "carta") {
+
+        return `Carta | ${produto.classe || ""} | ${produto.jogo || ""} | ${produto.raridade || ""}`;
+
+    }
+
+    if (produto.tipo === "deck") {
+
+        return `Deck | ${produto.jogo || ""} | ${produto.dificuldade || ""}`;
+
+    }
+
+    return produto.tipo || "Produto";
 }
 
 // ========================================
@@ -112,16 +213,22 @@ function renderizarCarrinho() {
     if (carrinho.length === 0) {
 
         const mensagem = document.createElement("p");
+
         mensagem.className = "carrinho-vazio";
         mensagem.textContent = "Seu carrinho está vazio.";
 
         lista.appendChild(mensagem);
     }
 
-    // Percorre os produtos do carrinho
+    // Percorre os produtos
     carrinho.forEach(produto => {
 
-        const subtotal = produto.preco * produto.quantidade;
+        // Compatibilidade com os dois formatos de preço
+        const precoUnitario = Number(
+            produto.preco ?? produto.preço ?? 0
+        );
+
+        const subtotal = precoUnitario * produto.quantidade;
 
         total += subtotal;
         quantidadeTotal += produto.quantidade;
@@ -136,11 +243,11 @@ function renderizarCarrinho() {
 
         // Categoria
         const categoria = document.createElement("p");
-        categoria.textContent = produto.categoria;
+        categoria.textContent = obterCategoria(produto);
 
         // Preço unitário
         const preco = document.createElement("p");
-        preco.textContent = "Preço: " + formatarPreco(produto.preco);
+        preco.textContent = "Preço: " + formatarPreco(precoUnitario);
 
         // Subtotal
         const sub = document.createElement("p");
@@ -152,8 +259,9 @@ function renderizarCarrinho() {
 
         const diminuir = document.createElement("button");
         diminuir.textContent = "-";
+
         diminuir.addEventListener("click", () => {
-            alterarQuantidade(produto.id, -1);
+            alterarQuantidade(produto.nome, -1);
         });
 
         const quantidade = document.createElement("span");
@@ -161,8 +269,9 @@ function renderizarCarrinho() {
 
         const aumentar = document.createElement("button");
         aumentar.textContent = "+";
+
         aumentar.addEventListener("click", () => {
-            alterarQuantidade(produto.id, 1);
+            alterarQuantidade(produto.nome, 1);
         });
 
         controle.appendChild(diminuir);
@@ -171,11 +280,12 @@ function renderizarCarrinho() {
 
         // Botão remover
         const remover = document.createElement("button");
+
         remover.className = "carrinho-remover";
         remover.textContent = "Remover produto";
 
         remover.addEventListener("click", () => {
-            removerProduto(produto.id);
+            removerProduto(produto.nome);
         });
 
         // Montagem
@@ -201,10 +311,10 @@ function renderizarCarrinho() {
 function abrirCarrinho() {
 
     document.getElementById("carrinhoPainel")
-        .classList.add("aberto");
+        ?.classList.add("aberto");
 
     document.getElementById("carrinhoOverlay")
-        .classList.add("ativo");
+        ?.classList.add("ativo");
 }
 
 // ========================================
@@ -214,37 +324,64 @@ function abrirCarrinho() {
 function fecharCarrinho() {
 
     document.getElementById("carrinhoPainel")
-        .classList.remove("aberto");
+        ?.classList.remove("aberto");
 
     document.getElementById("carrinhoOverlay")
-        .classList.remove("ativo");
+        ?.classList.remove("ativo");
 }
 
-// Botão de abrir
+// ========================================
+// EVENTOS DOS BOTÕES DO CARRINHO
+// ========================================
+
 document.getElementById("abrirCarrinho")
-    .addEventListener("click", abrirCarrinho);
+    ?.addEventListener("click", abrirCarrinho);
 
-// Botão de fechar
 document.getElementById("fecharCarrinho")
-    .addEventListener("click", fecharCarrinho);
+    ?.addEventListener("click", fecharCarrinho);
 
-// Clique no fundo fecha o painel
 document.getElementById("carrinhoOverlay")
-    .addEventListener("click", fecharCarrinho);
+    ?.addEventListener("click", fecharCarrinho);
 
 // ========================================
 // BOTÕES COMPRAR
 // ========================================
 
-document.querySelectorAll(".btn-comprar").forEach(botao => {
+// Delegação de eventos:
+// Funciona mesmo quando os produtos são
+// criados dinamicamente pelo JavaScript.
 
-    botao.addEventListener("click", function() {
+document.addEventListener("click", function(evento) {
 
-        const id = this.dataset.id;
+    const botao = evento.target.closest(".btn-comprar");
 
-        adicionarCarrinho(id);
+    if (!botao) return;
 
-    });
+    let nome = botao.dataset.nome;
+
+    // Compatibilidade com os botões antigos
+    // que utilizam data-id ou data-index
+
+    if (!nome && botao.dataset.id) {
+        nome = botao.dataset.id;
+    }
+
+    if (!nome && botao.dataset.index !== undefined) {
+
+        atualizarProdutos();
+
+        const produto = produtoscarrinho[
+            Number(botao.dataset.index)
+        ];
+
+        if (produto) {
+            nome = produto.nome;
+        }
+    }
+
+    if (nome) {
+        adicionarCarrinho(nome);
+    }
 
 });
 
@@ -253,18 +390,22 @@ document.querySelectorAll(".btn-comprar").forEach(botao => {
 // ========================================
 
 document.getElementById("finalizarCompra")
-    .addEventListener("click", function() {
+    ?.addEventListener("click", function() {
+
+        if (!usuarioLogado) {
+            alert("Entre em uma conta para finalizar a compra!");
+            window.location.href = "login.html";
+            return;
+        }
 
         if (carrinho.length === 0) {
             alert("Seu carrinho está vazio!");
             return;
         }
 
-        window.location.href = "pagamento.html"
-
+        window.location.href = "pagamento.html";
 
     });
-
 // ========================================
 // INICIALIZAÇÃO
 // ========================================

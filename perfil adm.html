@@ -28,10 +28,10 @@
             <h2>Adicionar Cartas</h2>
             <form id="form-cartas">
                 <label for="nome-carta">Nome da carta</label>
-                <input type="text" placeholder="Nome da carta" id="nome-carta">
+                <input type="text" placeholder="Nome da carta" id="nome-carta" required>
 
                 <label for="classe-carta">Tipo da carta</label>
-                <select id="classe-carta">
+                <select id="classe-carta" required>
                     <option>Item</option>
                     <option>Pokémon básico</option>
                     <option>Estágio 1</option>
@@ -49,16 +49,16 @@
                 </select>
 
                 <label for="jogo-carta">Jogo da carta</label>
-                <select id="jogo-carta">
+                <select id="jogo-carta" required>
                     <option>Pokemon TCG</option>
                     <option>My Little Pony TCG</option>
                 </select>
 
                 <label for="preço-carta">Preço da carta</label>
-                <input type="number" id="preço-carta">
+                <input type="number" id="preço-carta" required>
 
                 <label for="raridade-carta">Raridade da carta</label>
-                <select id="raridade-carta">
+                <select id="raridade-carta" required>
                     <option>Básica</option>
                     <option>Incomum</option>
                     <option>Rara</option>
@@ -70,7 +70,7 @@
                 </select>
 
                 <label for="quantidade-carta">Quantidade em estoque</label>
-                <input type="number" id="quantidade-carta">
+                <input type="number" id="quantidade-carta" required>
 
                 <button type="submit">Enviar para a loja</button>
             </form>
@@ -81,26 +81,26 @@
             <h2>Adicionar Decks prontos</h2>
             <form id="form-decks-prontos">
                 <label for="nome-deck">Nome do deck</label>
-                <input type="text" id="nome-deck">
+                <input type="text" id="nome-deck" required>
 
                 <label for="jogo-deck">Jogo do deck</label>
-                <select id="jogo-deck">
+                <select id="jogo-deck" required>
                     <option>Pokemon TCG</option>
                     <option>My Little Pony TCG</option>
                 </select>
 
                 <label for="preço-deck">Preço do deck</label>
-                <input type="number" id="preço-deck">
+                <input type="number" id="preço-deck" required>
 
                 <label for="dificuldade-deck">Dificuldade do deck</label>
-                <select id="dificuldade-deck">
+                <select id="dificuldade-deck" required>
                     <option>Iniciante</option>
                     <option>Mediano</option>
                     <option>Veterano</option>
                 </select>
 
                 <label for="quantidade-deck">Quantidade em estoque</label>
-                <input type="number" id="quantidade-deck">
+                <input type="number" id="quantidade-deck" required>
 
                 <button type="submit">Enviar para a loja</button>
             </form>

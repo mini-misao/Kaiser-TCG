@@ -8,14 +8,18 @@
 </head>
 <body>
 
-  <header>
-    <ul>
-    <img alt="Logo" class="logo" src="../Kaiser-TCG/imgs/kaisertcglogo.png">
-    <li><a href="index.html">Início </a></li>
-    <li><a href="decks.html">Decks</a></li>
-    <li><a href="loja.html">Loja</a></li>
-    </ul>
-  </header>
+    <header>
+            <ul>
+                <img alt="Logo" class="logo" src="../Kaiser-TCG/imgs/kaisertcglogo.png">
+                <li><a href="index.html">Início</a></li>
+                <li><a href="decks.html">Decks</a></li>
+                <li><a href="loja.html">Loja</a></li>
+            </ul>
+            <div id="btn-contas">
+                <a href="login.html">Login</a>
+                <a href="cadastro.html">Cadastro</a>
+            </div>
+    </header>
 
   <main class="pagamento-container">
     <section class="pagamento-box">
@@ -46,19 +50,19 @@
         </div>
 
            <div class="pagamento-campo">
-          <label for="email-cliente">CPF</label>
-          <input type="email" id="email-cliente" placeholder="123.456.789-10" required />
+          <label for="cpf-cliente">CPF</label>
+          <input type="number" id="cpf-cliente" placeholder="123.456.789-10" required />
         </div>
 
         <div class="pagamento-campo">
           <label>Forma de pagamento</label>
           <div class="metodos-pagamento" id="seletor-metodos">
             <label class="metodo-opcao ativo" data-metodo="pix">
-              <input type="radio" name="metodo" value="pix" checked />
+              <input type="radio" name="metodo" value="pix" id="painel-pix" checked />
               Pix
             </label>
             <label class="metodo-opcao" data-metodo="cartao">
-              <input type="radio" name="metodo" value="cartao" />
+              <input type="radio" name="metodo" value="cartao" id="painel-cartao"/>
               Cartão
             </label>
           </div>
@@ -76,5 +80,6 @@
 </footer>
 
   <script src="pagamento.js"></script>
+  <script src="sessao.js"></script>
 </body>
 </html>

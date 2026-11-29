@@ -22,7 +22,8 @@ if(form_login){
             }
         }else{
         let usuario_login = usuarios.find(function(u){
-            return u.email == email.value;
+            return u.email.trim().toLowerCase() ===
+                email.value.trim().toLowerCase();
         });
 
         // Verifica se o usuário existe
@@ -39,8 +40,8 @@ if(form_login){
 
         // Registra a sessão
         sessionStorage.setItem("login", JSON.stringify({
-            logged: 1,
-            email: usuario_login.email
+        logged: 1,
+        email: usuario_login.email.trim().toLowerCase()
         }));
 
         alert("LOGIN REALIZADO");
