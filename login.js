@@ -18,7 +18,7 @@ if(form_login){
                         logged: 2,
                         email: "adm@gmail.com"
                 }));
-                window.location.href = "pagina de adm.html";
+                window.location.href = "perfil adm.html";
             }
         }else{
         let usuario_login = usuarios.find(function(u){

@@ -54,3 +54,18 @@ if(sair){
     })
 }
 
+const perfil = document.getElementById("perfil-usuario")
+
+if (perfil) {
+    let usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+
+    let usuario_atual = usuarios.find(u => u.email === sessao.email);
+
+    if (usuario_atual) {
+        let nome = document.createElement("h1");
+        let titulo = document.getElementById("perfil-usuario");
+
+        nome.textContent = `Bem-vindo! ${usuario_atual.nome}`;
+        titulo.appendChild(nome);
+    }
+}

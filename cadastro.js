@@ -11,6 +11,14 @@ nomeus = nome_usuario = usnome
 emailus = email = usemail
 senha1 = senha = senha
 senhaconfir = senha2 = confirmar-senha
+
+COMANDOS PARA TEXTAR NO CONSOLE DO NAVEGADOR:
+
+EXCLUIR OS USUARIOS:
+localStorage.setItem("usuarios", JSON.stringify([]));
+
+EXIBE OS USUARIOS:
+console.log(JSON.parse(localStorage.getItem("usuarios")) || []);
 */
 
 if(form_cadastrar){
@@ -40,6 +48,7 @@ if(form_cadastrar){
             localStorage.setItem("usuarios", JSON.stringify(usuarios));
 
             alert("Cadastro Concluido! Entre na pagina de login");
+            window.location.href = "login.html";
         }
     });
 }

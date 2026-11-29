@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página de administrador</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+            <ul>
+                <img alt="Logo" class="logo" src="../imgs/kaisertcglogo.png">
+                <li><a href="index.html">Início</a></li>
+                <li><a href="decks.html">Decks</a></li>
+                <li><a href="loja.html">Loja</a></li>
+            </ul>
+            <div id="btn-contas">
+                <a href="login.html">Login</a>
+                <a href="cadastro.html">Cadastro</a>
+            </div>
+    </header>
+
+    <nav class="perfil-container" id="perfil-adm">
+        <h1>Gerenciamento</h1>
+
+        <div class="add-cartas">
+            <h2>Adicionar Cartas</h2>
+            <form id="form-cartas">
+                <label for="nome-carta">Nome da carta</label>
+                <input type="text" placeholder="Nome da carta" id="nome-carta">
+
+                <label for="classe-carta">Tipo da carta</label>
+                <select id="classe-carta">
+                    <option>suporte</option>
+                    <option>suporte</option>
+                    <option>suporte</option>
+                </select>
+
+                <label for="jogo-carta">Jogo da carta</label>
+                <select id="jogo-carta">
+                    <option>Pokemon TCG</option>
+                    <option>My Little Pony TCG</option>
+                </select>
+
+                <label for="preço-carta">Preço da carta</label>
+                <input type="number" id="preço-carta">
+
+                <label for="raridade-carta">Raridade da carta</label>
+                <select id="raridade-carta">
+                    <option>Rara</option>
+                    <option>Ultra rara</option>
+                </select>
+                <button type="submit">Enviar para a loja</button>
+            </form>
+
+        </div>
+
+        <div id="add-decks">
+            <h2>Adicionar Decks prontos</h2>
+            <form id="form-decks-prontos">
+                <label for="nome-deck">Nome do deck</label>
+                <input type="text" id="nome-deck">
+
+                <label for="jogo-deck">Jogo do deck</label>
+                <select id="jogo-deck">
+                    <option>Pokemon TCG</option>
+                    <option>My Little Pony TCG</option>
+                </select>
+
+                <label for="preço-deck">Preço do deck</label>
+                <input type="number" id="preço-deck">
+
+                <label for="dificuldade-deck">Dificuldade do deck</label>
+                <select id="dificuldade-deck">
+                    <option>Iniciante</option>
+                    <option>Mediano</option>
+                    <option>Veterano</option>
+                </select>
+
+                <button type="submit">Enviar para a loja</button>
+            </form>
+
+        </div>
+
+        <form id="form-sair">
+            <button type="submit" class="btn-sair">Sair da sessão</button>
+        </form>
+    </nav>
+
+
+
+<footer>
+<p>&copy; 2026 Kaiser TCG - Todos os direitos reservados.</p>
+</footer>
+
+<script src="sessao.js"></script>
+
+</body>
+</html>
