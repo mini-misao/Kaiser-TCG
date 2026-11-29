@@ -296,13 +296,8 @@ document.getElementById("finalizarCompra")
             return;
         }
 
-        alert("Seu pedido foi preparado!");
+        window.location.href = "pagamento.html"
 
-        carrinho = [];
-
-        salvarCarrinho();
-        renderizarCarrinho();
-        fecharCarrinho();
 
     });
 
