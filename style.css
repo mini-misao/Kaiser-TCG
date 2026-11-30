@@ -244,6 +244,7 @@ footer {
     color: black;
     position: relative;
     top: 10px;
+    margin-top: 40px;
 }
 
 .btn-sair:hover{
@@ -706,3 +707,42 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+
+/*PÁGINA DE CRIAÇÃO DE DECKS*/
+.btn-deck{
+    border: none;
+    border-radius: 5px;
+    padding: 20px;
+}
+
+.btn-deck:hover{
+    background-color:rgb(0, 255, 64);
+}
+
+#carta-selecionada{
+    background-color: var(--bg-card);
+    width: 40%;
+    min-height: 200px;
+    display: grid;
+    padding: 20px;
+    margin: auto;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.deck-page{
+    margin:auto;
+    width: 80%;
+    text-align: center;
+    justify-content: center;
+}
+
+#selecao-carta select{
+    padding: 5px;
+    border: none;
+    color: white;
+    background-color: var(--bg-card);
+    border-radius: 5px;
+}
+
+/*FIM PÁGINA DE CRIAÇÃO DE DECKS*/
