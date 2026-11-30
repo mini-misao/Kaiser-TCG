@@ -149,3 +149,232 @@ localStorage.removeItem("produtos");
 VERIFICA TODOS OS PRODUTOS:
 console.log(localStorage.getItem("produtos"));
 */
+
+
+/* GERENCIAR PRODUTOS */
+
+const tabelaProdutos = document.getElementById("tabela-produtos");
+
+
+/* EXCLUIR PRODUTO */
+
+function excluirProduto(index) {
+
+    let produtos = JSON.parse(localStorage.getItem("produtos")) || [];
+
+    if (index < 0 || index >= produtos.length) {
+        alert("Produto não encontrado!");
+        return;
+    }
+
+    const confirmar = confirm(
+        `Deseja realmente excluir "${produtos[index].nome}"?`
+    );
+
+    if (!confirmar) return;
+
+    produtos.splice(index, 1);
+
+    localStorage.setItem("produtos", JSON.stringify(produtos));
+
+    carregarTabela();
+
+    alert("Produto excluído com sucesso!");
+
+}
+
+
+function carregarTabela() {
+
+    if (!tabelaProdutos) return;
+
+    tabelaProdutos.innerHTML = "";
+
+    let produtos = JSON.parse(localStorage.getItem("produtos")) || [];
+
+    produtos.forEach((produto, index) => {
+
+        const linha = document.createElement("tr");
+
+        linha.innerHTML = `
+            <td>${produto.nome}</td>
+
+            <td>${produto.tipo === "carta" ? produto.classe : "Deck"}</td>
+
+            <td>${produto.jogo}</td>
+
+            <td>R$ ${produto.preço}</td>
+
+            <td>${produto.tipo === "carta" ? produto.raridade : produto.dificuldade}</td>
+
+            <td>${produto.quantidade}</td>
+
+            <td>
+                <button onclick="editarProduto(${index})">
+                    Editar
+                </button>
+
+                <button onclick="excluirProduto(${index})">
+                    Excluir
+                </button>
+            </td>
+        `;
+
+        tabelaProdutos.appendChild(linha);
+
+    });
+}
+
+/* EDITAR PRODUTO */
+
+
+/* EDITAR PRODUTO */
+
+function editarProduto(index) {
+
+    let produtos = JSON.parse(localStorage.getItem("produtos")) || [];
+
+    let produto = produtos[index];
+
+    // Criar formulário de edição
+    const formulario = document.createElement("div");
+
+    formulario.innerHTML = `
+        <h3>Editar produto</h3>
+
+        <label>Nome:</label>
+        <input type="text" id="edit-nome" value="${produto.nome}">
+
+        <label>Jogo:</label>
+        <select id="edit-jogo">
+            <option ${produto.jogo === "Pokemon TCG" ? "selected" : ""}>Pokemon TCG</option>
+            <option ${produto.jogo === "My Little Pony TCG" ? "selected" : ""}>My Little Pony TCG</option>
+        </select>
+
+        <label>Preço:</label>
+        <input type="number" id="edit-preco" value="${produto.preço}" min="0" step="0.01">
+
+        <label>Quantidade:</label>
+        <input type="number" id="edit-quantidade" value="${produto.quantidade}" min="0" step="1">
+
+        ${produto.tipo === "carta" ? `
+            <label>Tipo da carta:</label>
+            <select id="edit-classe">
+                ${[
+                    "Item",
+                    "Pokémon básico",
+                    "Estágio 1",
+                    "Estágio 2",
+                    "Energia básica",
+                    "Ferramenta pokémon",
+                    "Apoiador",
+                    "Energia/Energia Especial",
+                    "Estádio",
+                    "Personagem Principal",
+                    "Personagem",
+                    "Cena",
+                    "História",
+                    "Evento"
+                ].map(opcao => `
+                    <option ${produto.classe === opcao ? "selected" : ""}>${opcao}</option>
+                `).join("")}
+            </select>
+
+            <label>Raridade:</label>
+            <select id="edit-raridade">
+                ${[
+                    "Básica",
+                    "Incomum",
+                    "Rara",
+                    "Ultra Rara",
+                    "Foil",
+                    "Full Art",
+                    "Full Art Foil",
+                    "Golden"
+                ].map(opcao => `
+                    <option ${produto.raridade === opcao ? "selected" : ""}>${opcao}</option>
+                `).join("")}
+            </select>
+        ` : `
+            <label>Dificuldade:</label>
+            <select id="edit-dificuldade">
+                <option ${produto.dificuldade === "Iniciante" ? "selected" : ""}>Iniciante</option>
+                <option ${produto.dificuldade === "Mediano" ? "selected" : ""}>Mediano</option>
+                <option ${produto.dificuldade === "Veterano" ? "selected" : ""}>Veterano</option>
+            </select>
+        `}
+
+        <button type="button" id="salvar-edicao">Salvar alterações</button>
+        <button type="button" id="cancelar-edicao">Cancelar</button>
+    `;
+
+    // Exibir formulário
+    const tabela = document.querySelector(".gerenciar-produtos");
+
+    tabela.appendChild(formulario);
+
+    // Cancelar edição
+    document.getElementById("cancelar-edicao").onclick = function() {
+        formulario.remove();
+    };
+
+    // Salvar edição
+    document.getElementById("salvar-edicao").onclick = function() {
+
+        const nome = document.getElementById("edit-nome").value.trim();
+        const jogo = document.getElementById("edit-jogo").value;
+        const preco = Number(document.getElementById("edit-preco").value);
+        const quantidade = Number(document.getElementById("edit-quantidade").value);
+
+        if (
+            nome === "" ||
+            !Number.isFinite(preco) ||
+            preco < 0 ||
+            document.getElementById("edit-preco").value === "" ||
+            !Number.isInteger(quantidade) ||
+            quantidade < 0 ||
+            document.getElementById("edit-quantidade").value === ""
+        ) {
+            alert("Preencha os campos corretamente!");
+            return;
+        }
+
+        produto.nome = nome;
+        produto.jogo = jogo;
+        produto.preço = preco;
+        produto.quantidade = quantidade;
+
+        if (produto.tipo === "carta") {
+
+            produto.classe = document.getElementById("edit-classe").value;
+
+            produto.raridade = document.getElementById("edit-raridade").value;
+
+        } else if (produto.tipo === "deck") {
+
+            produto.dificuldade = document.getElementById("edit-dificuldade").value;
+
+            produto.pokebolas = pokebolas_dificuldade[produto.dificuldade];
+
+        }
+
+        produtos[index] = produto;
+
+        localStorage.setItem("produtos", JSON.stringify(produtos));
+
+        formulario.remove();
+
+        carregarTabela();
+
+        alert("Produto atualizado com sucesso!");
+
+    };
+
+}
+
+
+/* CARREGAR TABELA AO ABRIR A PÁGINA */
+
+carregarTabela();
+
+/* FIM GERENCIAR PRODUTOS */
