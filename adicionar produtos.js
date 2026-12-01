@@ -18,7 +18,6 @@ const pokebolas_dificuldade = {
 
 if(form_cartas){
     form_cartas.addEventListener("submit", function(add_carta){
-        add_carta.preventDefault();
         if(produtosLoja.some(produto => produto.nome === nome_carta.value)){
             alert("ERRO: carta ja existente")
         }else{
@@ -50,7 +49,6 @@ const quantidade_deck = document.getElementById("quantidade-deck");
 
 if(form_decks){
     form_decks.addEventListener("submit", function(add_deck){
-        add_deck.preventDefault();
         if(produtosLoja.some(produto => produto.nome === nome_deck.value)){
             alert("ERRO: deck ja existente")
         }else{
@@ -304,8 +302,8 @@ function editarProduto(index) {
             </select>
         `}
 
-        <button type="button" id="salvar-edicao">Salvar alterações</button>
-        <button type="button" id="cancelar-edicao">Cancelar</button>
+        <button type="button" id="salvar-edicao" class="envio-loja">Salvar alterações</button>
+        <button type="button" id="cancelar-edicao" class="cancelar-loja">Cancelar</button>
     `;
 
     // Exibir formulário
