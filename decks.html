@@ -20,27 +20,96 @@
                 <a href="cadastro.html">Cadastro</a>
             </div>
     </header>
+ 
+     <main class="deck-builder">
 
-    <main class="deck-page">
-        <h1>Monte seu proprio deck!</h1>
-            <p>Nota: apenas Pokemon TCG disponivel por enquanto</p>
+    <section class="deck-intro">
+        <h1>Montador de Decks</h1>
+        <p>Crie, organize e personalize seus decks.</p>
+    </section>
 
-            <form id="selecao-carta">
-                <h2>escolha uma carta</h2>
-                <select id="cartas-disponiveis">
+    <section class="deck-criacao">
+        <h2>Criar novo deck</h2>
 
+        <input
+            type="text"
+            id="nomeDeck"
+            placeholder="Nome do seu deck"
+            maxlength="40"
+        >
 
-                </select>
-                <button class="btn-deck" type="submit">Selecionar</button>
-            </form>
+        <button id="criarDeck" class="deck-btn">
+            Criar deck
+        </button>
+    </section>
 
-        <section class="deck container">
-            <div id="carta-selecionada">
-                <h3>asddsad</h3>
+    <section class="deck-salvos">
+        <h2>Meus decks</h2>
+        <div id="listaDecks"></div>
+    </section>
+
+    <section class="deck-editor" id="deckEditor">
+
+        <div class="deck-editor-topo">
+            <div>
+                <h2 id="deckNomeAtual">Deck</h2>
+                <p id="deckContagem">0 / 60 cartas</p>
             </div>
-            <form>
-                <button id="enviar-deck" type="submit" class="btn-deck" style="margin-bottom: 10px;">Salvar Deck</button>
-            </form>
+
+            <button id="fecharEditor" class="deck-btn-secundario">
+                Fechar
+            </button>
+        </div>
+
+        <div class="deck-progresso">
+            <div id="deckBarra"></div>
+        </div>
+
+        <div class="deck-editor-grid">
+
+            <section class="deck-cartas-disponiveis">
+                <h2>Cartas disponíveis</h2>
+
+                <input
+                    type="text"
+                    id="pesquisaCarta"
+                    placeholder="Pesquisar carta..."
+                >
+
+                <div id="listaCartasDisponiveis"></div>
+            </section>
+
+            <section class="deck-cartas-adicionadas">
+                <h2>Cartas do deck</h2>
+
+                <div id="listaCartasDeck"></div>
+            </section>
+
+        </div>
+
+        <div class="deck-editor-acoes">
+            <button id="salvarDeck" class="deck-btn">
+                Salvar deck
+            </button>
+
+            <button id="excluirDeckAtual" class="deck-btn-excluir">
+                Excluir deck
+            </button>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 KaiserTCG - Todos os direitos reservados.</p>
+</footer>
+
+<script src="sessao.js"></script>
+<script src="decks.js"></script>
+
+</body>
+</html>
 
         </section>
     </main>

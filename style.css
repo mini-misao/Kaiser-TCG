@@ -709,40 +709,227 @@ footer {
 }
 
 /*PÁGINA DE CRIAÇÃO DE DECKS*/
-.btn-deck{
-    border: none;
-    border-radius: 5px;
+
+.deck-builder {
+    max-width: 1200px;
+    margin: 40px auto;
     padding: 20px;
 }
 
-.btn-deck:hover{
-    background-color:rgb(0, 255, 64);
-}
-
-#carta-selecionada{
-    background-color: var(--bg-card);
-    width: 40%;
-    min-height: 200px;
-    display: grid;
-    padding: 20px;
-    margin: auto;
-    margin-top: 20px;
-    margin-bottom: 20px;
-}
-
-.deck-page{
-    margin:auto;
-    width: 80%;
+.deck-intro {
     text-align: center;
-    justify-content: center;
+    margin-bottom: 35px;
 }
 
-#selecao-carta select{
-    padding: 5px;
-    border: none;
-    color: white;
-    background-color: var(--bg-card);
-    border-radius: 5px;
+.deck-intro h1 {
+    font-size: 35px;
+    margin-bottom: 10px;
 }
+
+.deck-intro p {
+    color: var(--text-muted);
+}
+
+.deck-criacao,
+.deck-salvos,
+.deck-editor {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 30px;
+}
+
+.deck-criacao input,
+#pesquisaCarta {
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    background: var(--bg-dark);
+    color: var(--text-light);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.deck-btn,
+.deck-btn-secundario,
+.deck-btn-excluir {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: 0.2s;
+    font-weight: bold;
+}
+
+.deck-btn {
+    background: #444;
+    color: white;
+}
+
+.deck-btn:hover {
+    background: #666;
+}
+
+.deck-btn-secundario {
+    background: #2c3038;
+    color: white;
+}
+
+.deck-btn-secundario:hover {
+    background: #454b56;
+}
+
+.deck-btn-excluir {
+    background: #8b2525;
+    color: white;
+}
+
+.deck-btn-excluir:hover {
+    background: #b53030;
+}
+
+#listaDecks {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+.deck-card-salvo {
+    background: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 18px;
+}
+
+.deck-card-salvo h3 {
+    margin-top: 0;
+}
+
+.deck-card-salvo p {
+    color: var(--text-muted);
+}
+
+.deck-card-salvo button {
+    width: 100%;
+}
+
+.deck-editor-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.deck-editor-topo p {
+    color: var(--text-muted);
+}
+
+.deck-progresso {
+    height: 12px;
+    width: 100%;
+    background: #30343d;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0 25px;
+}
+
+#deckBarra {
+    height: 100%;
+    width: 0%;
+    background: #888;
+    border-radius: 20px;
+    transition: width 0.3s;
+}
+
+.deck-editor-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.deck-cartas-disponiveis,
+.deck-cartas-adicionadas {
+    background: var(--bg-dark);
+    padding: 18px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    min-width: 0;
+}
+
+#listaCartasDisponiveis,
+#listaCartasDeck {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+.deck-carta {
+    border: 1px solid var(--border-color);
+    background: var(--bg-card);
+    border-radius: 8px;
+    padding: 14px;
+}
+
+.deck-carta h3 {
+    margin-top: 0;
+    font-size: 17px;
+}
+
+.deck-carta p {
+    color: var(--text-muted);
+}
+
+.deck-carta button {
+    margin-top: 5px;
+}
+
+.deck-controles {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.deck-controles button {
+    min-width: 40px;
+    font-size: 18px;
+}
+
+.deck-editor-acoes {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+.deck-vazio {
+    color: var(--text-muted);
+    padding: 15px;
+    text-align: center;
+}
+
+@media (max-width: 750px) {
+    .deck-editor-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .deck-builder {
+        padding: 12px;
+    }
+
+    .deck-editor-acoes {
+        flex-direction: column;
+    }
+
+    .deck-editor-acoes button {
+        width: 100%;
+    }
+}
+
 
 /*FIM PÁGINA DE CRIAÇÃO DE DECKS*/
