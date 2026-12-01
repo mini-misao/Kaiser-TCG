@@ -4,7 +4,7 @@ Participantes e suas funções:
 - Lucas Missao - Estilização das paginas e desenvolvimento de javascript (página de cadastro e login, página de adm e correção de erros importantes)
 - Tárik Munhoz - Páginas de HTML (página inicial, montagem de decks, loja página de pagamento) e desenvolvimento de javascript (parte da página de pagamentos)
 - Nicolas Campos - Desenvolvimento de javascript (istema de carrinho e montagem de decks) e css dos mesmos
-- Maria Rubia - 
+- Maria Rubia - Olha... sendo bem sincero, ninguém sabe o que ela fez porque ninguém viu nenhum commit dela ou uma contribuição dela para este projeto
 
 INFORMAÇÕES:
 conta de administrador:
